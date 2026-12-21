@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    
+    <!-- تگ‌های سئو (SEO) -->
+    <title>ساخت کیو آر کد حرفه‌ای آنلاین | رایگان و سریع | QR Code Generator</title>
+    <meta name="description" content="ابزار حرفه‌ای ساخت کیو آر کد با پشتیبانی از تصویر، متن، لینک، تلفن، واتساپ و وایفای. کاملاً رایگان، سبک و سریع.">
+    <meta name="keywords" content="ساخت کیو آر کد,qr code generator,ساخت qr کد رایگان,کیو آر کد واتساپ,qr code wifi,ساخت بارکد دومینو,تبدیل متن به qr کد">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="Persian">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#1f4e8c">
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem("qr-theme");
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    
+    <!-- تگ‌های Open Graph برای شبکه‌های اجتماعی -->
+    <meta property="og:title" content="ساخت کیو آر کد حرفه‌ای آنلاین | رایگان و سریع">
+    <meta property="og:description" content="ابزار کامل ساخت QR کد با پشتیبانی از متن، لینک، تلفن، واتساپ و وایفای - کاملاً رایگان">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    
+    <!-- تگ‌های Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ساخت کیو آر کد حرفه‌ای آنلاین">
+    <meta name="twitter:description" content="ابزار کامل ساخت QR کد - رایگان، سریع و حرفه‌ای">
+    
+    <!-- favicon ساده (اموجی) -->
+			<link rel="icon" href="fav.png" sizes="32x32" />    
+    <!-- Bootstrap 5 CSS (CDN بهینه) -->
+    <link href="./bootstrap.min.css" rel="stylesheet">
+    
+    <!-- کتابخانه QRCode -->
+    <script src="./qrcode.min.js"></script>
+    
+    <style>
+        /* فونت وزیر برای نمایش بهتر فارسی */
+@font-face {
+    font-family: 'Vazir';
+    src: url('fonts/webfonts/Vazirmatn[wght].woff2') format('woff2-variations'),
+         url('fonts/webfonts/Vazirmatn[wght].woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+        :root {
+            color-scheme: light;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+    font-family: 'Vazir', 'Segoe UI', 'Tahoma', 'IranSans', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #ecf2f9 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        /* بهینه‌سازی Core Web Vitals */
+        .card {
+            border: none;
+            border-radius: 2rem;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+            will-change: transform;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid #eef2f8;
+            padding: 1.5rem 1.8rem 0.8rem;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #1e2f4e;
+            text-align: center;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #2c3e66;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .mode-select {
+            position: relative;
+            flex: 1 1 auto;
+            max-width: 240px;
+            margin: 0;
+        }
+        .theme-toggle {
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid #d5e2f0;
+            background: #ffffff;
+            color: #1f3a5f;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px -8px rgba(31,78,140,0.35);
+        }
+        .theme-toggle:hover {
+            border-color: #3c7fc8;
+            color: #3c7fc8;
+            transform: translateY(-1px);
+        }
+        .theme-toggle:focus-visible {
+            outline: 3px solid rgba(60,127,200,0.25);
+            outline-offset: 2px;
+        }
+        .theme-toggle svg {
+            width: 1.15rem;
+            height: 1.15rem;
+        }
+        .theme-toggle .icon-sun {
+            display: none;
+        }
+        :root[data-theme="dark"] .theme-toggle .icon-sun {
+            display: block;
+        }
+        :root[data-theme="dark"] .theme-toggle .icon-moon {
+            display: none;
+        }
+        .mode-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1.2rem;
+            border: 1px solid #d5e2f0;
+            background: #ffffff;
+            color: #1f3a5f;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px -8px rgba(31,78,140,0.35);
+        }
+        .mode-trigger:hover {
+            border-color: #3c7fc8;
+        }
+        .mode-select.open .mode-trigger {
+            border-color: #3c7fc8;
+            box-shadow: 0 0 0 3px rgba(60,127,200,0.18);
+        }
+        .mode-current {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .mode-current-icon {
+            font-size: 1.05rem;
+            line-height: 1;
+        }
+        .mode-chevron {
+            width: 1rem;
+            height: 1rem;
+            color: #7b8da5;
+            transition: transform 0.2s;
+        }
+        .mode-select.open .mode-chevron {
+            transform: rotate(180deg);
+        }
+        .mode-menu {
+            position: absolute;
+            top: calc(100% + 0.4rem);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #e3ecf6;
+            border-radius: 1.2rem;
+            padding: 0.4rem;
+            box-shadow: 0 18px 35px -12px rgba(18,38,66,0.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-0.4rem);
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        .mode-select.open .mode-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #2c3e66;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.85rem;
+            cursor: pointer;
+            text-align: right;
+            transition: background 0.15s, color 0.15s;
+        }
+        .mode-option:hover {
+            background: #f0f6fc;
+        }
+        .mode-option.active {
+            background: #1f4e8c;
+            color: #ffffff;
+        }
+        .qr-container {
+            background: #ffffff;
+            padding: 1.25rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03), 0 8px 20px rgba(0,0,0,0.05);
+        }
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #qrcode canvas, #qrcode img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-download {
+            background: #27ae60;
+            border: none;
+            border-radius: 3rem;
+            padding: 0.7rem 1.4rem;
+            font-weight: 600;
+            color: white;
+            transition: 0.2s;
+            width: 100%;
+            cursor: pointer;
+        }
+        .btn-download:hover {
+            background: #219653;
+            transform: scale(0.98);
+            box-shadow: 0 5px 12px rgba(39,174,96,0.3);
+        }
+        .btn-download:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        input, select, textarea {
+            border-radius: 1.2rem !important;
+            border: 1px solid #dce5f0 !important;
+            padding: 0.6rem 1rem !important;
+            background: #fefefe;
+            font-size: 0.9rem;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #3c7fc8 !important;
+            box-shadow: 0 0 0 3px rgba(60,127,200,0.2) !important;
+            outline: none;
+        }
+        /* دکمه ساخت */
+        .btn-primary {
+            background: #1f4e8c;
+            border: none;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #0e3a6b;
+            transform: scale(0.98);
+        }
+        .upload-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 180px;
+            padding: 1.25rem;
+            border: 2px dashed #c7d8ec;
+            border-radius: 1.5rem;
+            background: #f8fbff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            margin-bottom: 0;
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+        }
+        .upload-area:hover,
+        .upload-area.drag-over {
+            border-color: #3c7fc8;
+            background: #eef6ff;
+        }
+        .upload-area.drag-over {
+            transform: scale(1.01);
+        }
+        .upload-area:focus-visible {
+            outline: 3px solid rgba(60,127,200,0.25);
+            outline-offset: 2px;
+        }
+        .upload-area.is-loading {
+            cursor: progress;
+        }
+        .upload-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .upload-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            color: #3c7fc8;
+        }
+        .upload-title {
+            font-weight: 600;
+            color: #1f3a5f;
+            font-size: 0.95rem;
+        }
+        .upload-subtitle {
+            font-size: 0.78rem;
+            color: #7b8da5;
+        }
+        .upload-preview {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .upload-preview img {
+            max-height: 150px;
+            max-width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            object-fit: contain;
+        }
+        .upload-change {
+            position: absolute;
+            bottom: 0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(18,38,66,0.78);
+            color: #ffffff;
+            font-size: 0.72rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+        }
+        .upload-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(248,251,255,0.9);
+            color: #1f4e8c;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .upload-status {
+            display: none;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        .upload-status.show {
+            display: block;
+        }
+        .qr-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(15,23,42,0.55);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        .qr-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .qr-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 310px;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 30px 60px -20px rgba(15,23,42,0.45);
+            transform: translateY(10px) scale(0.96);
+            transition: transform 0.22s ease;
+        }
+        .qr-modal.show .qr-modal-card {
+            transform: translateY(0) scale(1);
+        }
+        .qr-modal-close {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            width: 2rem;
+            height: 2rem;
+            border: none;
+            border-radius: 50%;
+            background: #f1f5fb;
+            color: #4a5d7a;
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .qr-modal-close:hover {
+            background: #e2eaf5;
+            color: #1f3a5f;
+        }
+        .qr-modal-code {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.75rem 0 1.25rem;
+        }
+        .qr-modal-code canvas, .qr-modal-code img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        body.modal-open {
+            overflow: hidden;
+        }
+        @media (max-width: 576px) {
+            .card-header {
+                font-size: 1.3rem;
+                padding: 1rem 1.2rem 0rem;
+            }
+            .mode-select {
+                max-width: 100%;
+            }
+        }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+        }
+        :root[data-theme="dark"] body {
+            background: linear-gradient(145deg, #0b1220 0%, #111a2b 100%);
+            color: #e6edf7;
+        }
+        :root[data-theme="dark"] .card {
+            background: rgba(20,28,44,0.96);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.45);
+        }
+        :root[data-theme="dark"] .card-header {
+            border-bottom-color: #26344b;
+            color: #e6edf7;
+        }
+        :root[data-theme="dark"] .form-label {
+            color: #b9c7dc;
+        }
+        :root[data-theme="dark"] .mode-trigger {
+            background: #162033;
+            border-color: #2c3f5c;
+            color: #e6edf7;
+            box-shadow: 0 4px 12px -8px rgba(0,0,0,0.5);
+        }
+        :root[data-theme="dark"] .mode-trigger:hover {
+            border-color: #5a8fd0;
+        }
+        :root[data-theme="dark"] .mode-chevron {
+            color: #8ea3c0;
+        }
+        :root[data-theme="dark"] .mode-menu {
+            background: #162033;
+            border-color: #2c3f5c;
+            box-shadow: 0 18px 35px -12px rgba(0,0,0,0.55);
+        }
+        :root[data-theme="dark"] .mode-option {
+            color: #cbd7e8;
+        }
+        :root[data-theme="dark"] .mode-option:hover {
+            background: #1e2d45;
+        }
+        :root[data-theme="dark"] .mode-option.active {
+            background: #2f6bb0;
+            color: #ffffff;
+        }
+        :root[data-theme="dark"] .theme-toggle {
+            background: #162033;
+            border-color: #2c3f5c;
+            color: #e6edf7;
+            box-shadow: 0 4px 12px -8px rgba(0,0,0,0.5);
+        }
+        :root[data-theme="dark"] .theme-toggle:hover {
+            border-color: #5a8fd0;
+            color: #8fc0ff;
+        }
+        :root[data-theme="dark"] .qr-container {
+            background: #162033;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 8px 20px rgba(0,0,0,0.25);
+        }
+        :root[data-theme="dark"] input,
+        :root[data-theme="dark"] select,
+        :root[data-theme="dark"] textarea,
+        :root[data-theme="dark"] .form-control {
+            background-color: #121c2d !important;
+            color: #e6edf7 !important;
+            border-color: #2c3f5c !important;
+        }
+        :root[data-theme="dark"] input::placeholder,
+        :root[data-theme="dark"] textarea::placeholder {
+            color: #7f91ab;
+        }
+        :root[data-theme="dark"] select option {
+            background: #121c2d;
+            color: #e6edf7;
+        }
+        :root[data-theme="dark"] .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a8b8d0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        }
+        :root[data-theme="dark"] input:focus,
+        :root[data-theme="dark"] textarea:focus,
+        :root[data-theme="dark"] select:focus {
+            border-color: #5a8fd0 !important;
+            box-shadow: 0 0 0 3px rgba(90,143,208,0.25) !important;
+        }
+        :root[data-theme="dark"] .btn-primary {
+            background: #2f6bb0;
+        }
+        :root[data-theme="dark"] .btn-primary:hover {
+            background: #245793;
+        }
+        :root[data-theme="dark"] .upload-area {
+            border-color: #2f4664;
+            background: #121c2d;
+        }
+        :root[data-theme="dark"] .upload-area:hover,
+        :root[data-theme="dark"] .upload-area.drag-over {
+            border-color: #5a8fd0;
+            background: #17253a;
+        }
+        :root[data-theme="dark"] .upload-title {
+            color: #e6edf7;
+        }
+        :root[data-theme="dark"] .upload-subtitle {
+            color: #8899b3;
+        }
+        :root[data-theme="dark"] .upload-loading {
+            background: rgba(18,28,45,0.92);
+            color: #8fc0ff;
+        }
+        :root[data-theme="dark"] .upload-status.text-danger {
+            color: #ff8a8a !important;
+        }
+        :root[data-theme="dark"] .qr-modal-card {
+            background: #162033;
+        }
+        :root[data-theme="dark"] .qr-modal-close {
+            background: #223049;
+            color: #cbd7e8;
+        }
+        :root[data-theme="dark"] .qr-modal-close:hover {
+            background: #2c3f5c;
+            color: #ffffff;
+        }
+        /* بهینه‌سازی سرعت بارگذاری */
+        .lazy-load {
+            content-visibility: auto;
+        }
+    </style>
+</head>
+<body>
+
+<main>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9 col-12">
+                <!-- هدر صفحه برای سئو -->
+                <h1 class="visually-hidden">ساخت کیو آر کد حرفه‌ای و رایگان</h1>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span aria-label="QR Code Generator">📱 سازنده حرفه‌ای کیو آر کد</span>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- انتخاب نوع محتوا -->
+                        <div class="top-bar">
+                            <div class="mode-select" id="modeSelect">
+                            <button type="button" class="mode-trigger" id="modeTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="انتخاب نوع محتوای کیو آر کد">
+                                <span class="mode-current">
+                                    <span class="mode-current-icon" id="modeCurrentIcon">🖼️</span>
+                                    <span id="modeCurrentLabel">تصویر</span>
+                                </span>
+                                <svg class="mode-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6"></path>
+                                </svg>
+                            </button>
+                            <div class="mode-menu" id="modeMenu" role="listbox" aria-label="نوع محتوای کیو آر کد">
+                                <button type="button" class="mode-option active" role="option" aria-selected="true" data-mode="image" data-icon="🖼️" data-label="تصویر">
+                                    <span>🖼️</span><span>تصویر</span>
+                                </button>
+                                <button type="button" class="mode-option" role="option" aria-selected="false" data-mode="text" data-icon="📝" data-label="متن">
+                                    <span>📝</span><span>متن</span>
+                                </button>
+                                <button type="button" class="mode-option" role="option" aria-selected="false" data-mode="url" data-icon="🔗" data-label="لینک">
+                                    <span>🔗</span><span>لینک</span>
+                                </button>
+                                <button type="button" class="mode-option" role="option" aria-selected="false" data-mode="phone" data-icon="📞" data-label="تلفن">
+                                    <span>📞</span><span>تلفن</span>
+                                </button>
+                                <button type="button" class="mode-option" role="option" aria-selected="false" data-mode="whatsapp" data-icon="💬" data-label="واتساپ">
+                                    <span>💬</span><span>واتساپ</span>
+                                </button>
+                                <button type="button" class="mode-option" role="option" aria-selected="false" data-mode="wifi" data-icon="📶" data-label="وایفای">
+                                    <span>📶</span><span>وایفای</span>
+                                </button>
+                            </div>
+                        </div>
+                            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغییر تم" title="تغییر تم">
+                                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                                </svg>
+                                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path d="M12 2v2"></path>
+                                    <path d="M12 20v2"></path>
+                                    <path d="m4.93 4.93 1.41 1.41"></path>
+                                    <path d="m17.66 17.66 1.41 1.41"></path>
+                                    <path d="M2 12h2"></path>
+                                    <path d="M20 12h2"></path>
+                                    <path d="m6.34 17.66-1.41 1.41"></path>
+                                    <path d="m19.07 4.93-1.41 1.41"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- فرم‌های داینامیک -->
+                        <div id="dynamicFormArea">
+                            <div id="imageModeForm">
+                                <label class="upload-area" id="uploadArea" for="imageData" tabindex="0">
+                                    <input type="file" class="visually-hidden" id="imageData" accept="image/*" tabindex="-1" aria-label="انتخاب تصویر برای آپلود">
+                                    <span class="upload-content" id="uploadIdle">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 16V4"></path>
+                                            <path d="m7 9 5-5 5 5"></path>
+                                            <path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.1A7 7 0 1 0 4 14.9"></path>
+                                        </svg>
+                                        <span class="upload-title">انتخاب تصویر</span>
+                                        <span class="upload-subtitle">کلیک کنید یا تصویر را اینجا رها کنید</span>
+                                    </span>
+                                    <span class="upload-preview" id="imagePreviewWrap" style="display: none;">
+                                        <img id="imagePreview" alt="پیش‌نمایش تصویر انتخاب شده">
+                                        <span class="upload-change">تغییر تصویر</span>
+                                    </span>
+                                    <span class="upload-loading" id="uploadLoading" style="display: none;">
+                                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                        <span>در حال آپلود...</span>
+                                    </span>
+                                </label>
+                                <div id="imageUploadStatus" class="upload-status" aria-live="polite"></div>
+                            </div>
+                            <div id="textModeForm" style="display: none;">
+                                <div class="mb-4">
+                                    <label class="form-label" for="textData">📄 متن دلخواه</label>
+                                    <textarea class="form-control" rows="3" id="textData" placeholder="متن خود را وارد کنید... مثلاً: سلام دوستان!"></textarea>
+                                </div>
+                            </div>
+                            <div id="urlModeForm" style="display: none;">
+                                <div class="mb-4">
+                                    <label class="form-label" for="urlData">🌐 آدرس لینک (URL)</label>
+                                    <input type="url" class="form-control" id="urlData" placeholder="https://www.google.com">
+                                </div>
+                            </div>
+                            <div id="phoneModeForm" style="display: none;">
+                                <div class="mb-4">
+                                    <label class="form-label" for="phoneData">📱 شماره تلفن</label>
+                                    <input type="tel" class="form-control" id="phoneData" placeholder="مثال : 09123456789">
+                                </div>
+                            </div>
+                            <div id="whatsappModeForm" style="display: none;">
+                                <div class="mb-3">
+                                    <label class="form-label" for="whatsappNumber">💬 شماره واتساپ</label>
+                                    <input type="tel" class="form-control" id="whatsappNumber" placeholder="مثال : 989123456789">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="whatsappMessage">✏️ متن پیام (اختیاری)</label>
+                                    <input type="text" class="form-control" id="whatsappMessage" placeholder="متن پیام...">
+                                </div>
+                            </div>
+                            <div id="wifiModeForm" style="display: none;">
+                                <div class="mb-3">
+                                    <label class="form-label" for="wifiSsid">📡 نام شبکه (SSID)</label>
+                                    <input type="text" class="form-control" id="wifiSsid" placeholder="نام وایفای">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="wifiPassword">🔑 رمز عبور</label>
+                                    <input type="text" class="form-control" id="wifiPassword" placeholder="رمز وایفای">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label" for="wifiEncryption">🛡️ نوع رمزگذاری</label>
+                                    <select class="form-select" id="wifiEncryption">
+                                        <option value="WPA">WPA/WPA2</option>
+                                        <option value="WEP">WEP</option>
+                                        <option value="nopass">بدون رمز</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- دکمه‌ها -->
+                        <div class="row mt-2 g-3 align-items-end" id="actionRow" style="display: none;">
+                            <div class="col" id="generateCol">
+                                <button id="generateBtn" class="btn btn-primary w-100 py-2 rounded-pill shadow-sm" aria-label="ساخت کیو آر کد">
+                                    ✨ ساخت کیو آر کد
+                                </button>
+                            </div>
+                            <div class="col" id="downloadCol" style="display: none;">
+                                <button id="downloadBtn" class="btn-download" aria-label="دانلود کیو آر کد">
+                                    💾 دانلود
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- نمایش QR -->
+                        <div class="qr-container mt-4 p-3" id="qrContainer" style="display: none;">
+                            <div id="qrcode" aria-label="نمایش کیو آر کد ساخته شده"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="qr-modal" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="کیو آر کد تولید شده">
+    <div class="qr-modal-card">
+        <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="بستن"><span aria-hidden="true">&times;</span></button>
+        <div id="modalQrCode" class="qr-modal-code"></div>
+        <button type="button" class="btn-download" id="modalDownloadBtn">💾 دانلود</button>
+    </div>
+</div>
+
+<!-- دیتای ساختاریافته JSON-LD برای سئو پیشرفته -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "سازنده حرفه‌ای کیو آر کد",
+    "description": "ابزار رایگان و حرفه‌ای ساخت کیو آر کد با پشتیبانی از تصویر، متن، لینک، تلفن، واتساپ و وایفای",
+    "applicationCategory": "Utility",
+    "operatingSystem": "All",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "inLanguage": "fa",
+    "featureList": "ساخت QR کد از تصویر, ساخت QR کد از متن, ساخت QR کد از لینک, ساخت QR کد از شماره تلفن, ساخت QR کد واتساپ, ساخت QR کد وایفای"
+}
+</script>
+    <script src="./config.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
